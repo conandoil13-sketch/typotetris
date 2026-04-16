@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeTetris Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hud">
+        <div class="hud-title">
+          <p class="eyebrow">Typefall Composer</p>
+          <h1>English Typography Prototype</h1>
+        </div>
+        <div class="hud-meta">
+          <span id="densityValue">Density 0.00</span>
+          <span id="captureValue">Captures 0</span>
+        </div>
+      </header>
+
+      <p class="topnote">
+        Type the first phrase that enters the field. Tab freezes. Esc opens the freeze modal. Mistypes add +/-10deg rotation error.
+      </p>
+
+      <section class="stage-wrap">
+        <div class="playfield-shell">
+          <canvas id="stage" width="840" height="1260" aria-label="Falling typography stage"></canvas>
+        </div>
+
+        <section id="freezeModal" class="freeze-modal hidden" aria-hidden="true">
+          <div class="freeze-card">
+            <p class="eyebrow">Freeze</p>
+            <h2>Capture This State</h2>
+            <p class="freeze-copy">
+              The canvas is paused. Save the current composition as PNG, keep experimenting, or end the session.
+            </p>
+            <div class="actions">
+              <button id="resumeButton" type="button">Resume</button>
+              <button id="saveButton" type="button">Save PNG</button>
+              <button id="saveExitButton" type="button">Save PNG and Exit</button>
+              <button id="exitButton" type="button" class="ghost">Exit Without Saving</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

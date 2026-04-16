@@ -1,0 +1,227 @@
+:root {
+  --bg: #f3efe2;
+  --panel: rgba(255, 251, 240, 0.72);
+  --ink: #111111;
+  --muted: #5c5648;
+  --accent: #a1301d;
+  --accent-soft: #d37f55;
+  --line: rgba(17, 17, 17, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(161, 48, 29, 0.14), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(211, 127, 85, 0.14), transparent 30%),
+    linear-gradient(180deg, #f7f2e8 0%, #ece4d2 100%);
+  color: var(--ink);
+  font-family: "Avenir Next", "Helvetica Neue", "Arial Nova", sans-serif;
+}
+
+body {
+  padding: 8px;
+  overflow: hidden;
+}
+
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  height: calc(100vh - 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.hud-title {
+  min-width: 0;
+}
+
+.hud h1,
+.hud p {
+  margin: 0;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hud h1 {
+  font-size: clamp(16px, 1.8vw, 24px);
+  line-height: 1;
+}
+
+.hud-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hud-meta span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+}
+
+.stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.playfield-shell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 4px;
+  border-radius: 22px;
+  background:
+    linear-gradient(rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(17, 17, 17, 0.03), rgba(17, 17, 17, 0.08)),
+    rgba(255, 252, 245, 0.6);
+  background-size: 24px 24px, 24px 24px, cover, cover;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  min-height: 0;
+  overflow: hidden;
+}
+
+#stage {
+  width: auto;
+  height: auto;
+  display: block;
+  max-width: min(100%, 560px);
+  max-height: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 20px;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  background: rgba(255, 251, 242, 0.9);
+}
+
+.topnote {
+  margin: 0;
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  background: rgba(255, 251, 240, 0.82);
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+
+.freeze-modal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 17, 17, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.freeze-modal.hidden {
+  display: none;
+}
+
+.freeze-card {
+  width: min(540px, calc(100% - 32px));
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(252, 248, 239, 0.96);
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  box-shadow: 0 30px 80px rgba(27, 18, 11, 0.2);
+}
+
+.freeze-card h2,
+.freeze-card p {
+  margin: 0;
+}
+
+.freeze-card h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 0.95;
+  margin-top: 8px;
+}
+
+.freeze-copy {
+  margin-top: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  appearance: none;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  border-radius: 16px;
+  background: var(--ink);
+  color: #fff7ef;
+  font: inherit;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    border-color 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 8px;
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+  }
+
+  .hud {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  #stage {
+    width: min(100%, 500px);
+    max-height: none;
+  }
+}
